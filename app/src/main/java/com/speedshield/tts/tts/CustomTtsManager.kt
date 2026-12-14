@@ -183,12 +183,15 @@ class CustomTtsManager(private val context: Context) {
         }
 
         // 讀取引擎合併清單與可用音色 (包在 runCatching 以相容各類自製/開源第三方 TTS 包裝器)
-        val mergedEngines = buildList {
-            addAll(queryInstalledTtsEngines())
+        val mergedEngines = buildList<TtsEngineOption> {
+            val baseEngines = queryInstalledTtsEngines()
+            addAll(baseEngines)
+            val seenPackages = baseEngines.map { it.packageName }.toMutableSet()
             runCatching {
                 engine.engines?.forEach { info ->
-                    if (none { it.packageName == info.name }) {
-                        add(TtsEngineOption(info.name, "${info.label} (${info.name})"))
+                    val name = info.name ?: return@forEach
+                    if (seenPackages.add(name)) {
+                        add(TtsEngineOption(name, "${info.label} ($name)"))
                     }
                 }
             }
