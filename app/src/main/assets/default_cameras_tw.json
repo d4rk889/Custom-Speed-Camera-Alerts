@@ -1,0 +1,112 @@
+[
+  {
+    "id": "tw-npa-001",
+    "latitude": 25.0686,
+    "longitude": 121.5372,
+    "speedLimit": 70,
+    "type": "FIXED_SPEED",
+    "bearing": 180.0,
+    "directionText": "往南",
+    "road": "臺北市中山區建國高架道路南向民權東路匝道前",
+    "source": "NPA"
+  },
+  {
+    "id": "tw-npa-002",
+    "latitude": 25.0454,
+    "longitude": 121.5326,
+    "speedLimit": 60,
+    "type": "FIXED_SPEED",
+    "bearing": 90.0,
+    "directionText": "往東",
+    "road": "臺北市大安區市民大道高架東向新生南路前",
+    "source": "NPA"
+  },
+  {
+    "id": "tw-npa-003",
+    "latitude": 25.0751,
+    "longitude": 121.4663,
+    "speedLimit": 80,
+    "type": "FIXED_SPEED",
+    "bearing": 270.0,
+    "directionText": "往西",
+    "road": "新北市五股區台64線快速道路西向10.4公里處",
+    "source": "NPA"
+  },
+  {
+    "id": "tw-npa-004",
+    "latitude": 25.0631,
+    "longitude": 121.3752,
+    "speedLimit": 100,
+    "type": "FIXED_SPEED",
+    "bearing": 225.0,
+    "directionText": "南向",
+    "road": "國道1號南向林口路段 41.8K",
+    "source": "NPA"
+  },
+  {
+    "id": "tw-npa-005",
+    "latitude": 24.8035,
+    "longitude": 121.0128,
+    "speedLimit": 100,
+    "type": "FIXED_SPEED",
+    "bearing": 180.0,
+    "directionText": "南向",
+    "road": "國道1號南向新竹路段 94.2K",
+    "source": "NPA"
+  },
+  {
+    "id": "tw-npa-006",
+    "latitude": 24.1678,
+    "longitude": 120.6251,
+    "speedLimit": 80,
+    "type": "FIXED_SPEED",
+    "bearing": 0.0,
+    "directionText": "北向",
+    "road": "臺中市西屯區台74線快速道路北向西屯三交流道前",
+    "source": "NPA"
+  },
+  {
+    "id": "tw-npa-007",
+    "latitude": 24.1632,
+    "longitude": 120.6461,
+    "speedLimit": 60,
+    "type": "RED_LIGHT_AND_SPEED",
+    "bearing": 270.0,
+    "directionText": "往西",
+    "road": "臺中市西屯區臺灣大道三段與惠中路口",
+    "source": "NPA"
+  },
+  {
+    "id": "tw-npa-008",
+    "latitude": 22.9912,
+    "longitude": 120.2348,
+    "speedLimit": 60,
+    "type": "FIXED_SPEED",
+    "bearing": null,
+    "directionText": "雙向",
+    "road": "臺南市東區中華東路二段",
+    "source": "NPA"
+  },
+  {
+    "id": "tw-npa-009",
+    "latitude": 22.5835,
+    "longitude": 120.3192,
+    "speedLimit": 60,
+    "type": "RED_LIGHT_AND_SPEED",
+    "bearing": 180.0,
+    "directionText": "南向",
+    "road": "高雄市前鎮區中山四路與中安路口",
+    "source": "NPA"
+  },
+  {
+    "id": "tw-npa-010",
+    "latitude": 24.9389,
+    "longitude": 121.7412,
+    "speedLimit": 40,
+    "type": "INTERVAL_START",
+    "bearing": 135.0,
+    "directionText": "往宜蘭",
+    "road": "新北市坪林區台9線北宜公路區間測速起點",
+    "source": "NPA"
+  }
+]
