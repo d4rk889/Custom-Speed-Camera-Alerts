@@ -26,6 +26,7 @@ import com.speedshield.tts.R
 import com.speedshield.tts.SpeedShieldApp
 import com.speedshield.tts.data.AppSettings
 import com.speedshield.tts.engine.GeoMath
+import com.speedshield.tts.engine.RadarAlertEngine
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -60,6 +61,8 @@ class RadarForegroundService : LifecycleService() {
         override fun onLocationChanged(location: Location) {
             // 若正在進行室內模擬行車測試，暫不以真實靜止 GPS 覆蓋模擬座標
             if (simulationJob?.isActive == true) return
+            // 前置過濾水平誤差半徑 > 25m 的低精準度定位點（如粗略基地台/Wi-Fi 定位）
+            if (location.hasAccuracy() && location.accuracy > RadarAlertEngine.MAX_GPS_ACCURACY_METERS) return
             handleNewLocation(
                 lat = location.latitude,
                 lon = location.longitude,
@@ -194,13 +197,14 @@ class RadarForegroundService : LifecycleService() {
             app.radarEngine.resetTracking()
             app.radarEngine.setSimulating(true)
 
-            val travelBearing = targetCam.bearing ?: 180f
+            val travelBearing = targetCam.resolveAllowedBearings()?.firstOrNull() ?: 180f
             val reverseBearing = (travelBearing + 180f) % 360f
-            var distanceRemaining = (latestSettings.urbanWarnMeters + 120).toDouble()
+            val targetLimit = if (targetCam.speedLimit > 0) targetCam.speedLimit else 60
+            val initialSpeedMps = (targetLimit + 14) / 3.6f
+            var distanceRemaining = RadarAlertEngine.calculateDynamicAlertDistance(initialSpeedMps) + 80.0
 
-            while (isActive && distanceRemaining >= -90.0) {
-                // 前半段故意超速 +14 km/h 觸發超速語音與閃紅框，接近 220m 後減速至安全車速
-                val targetLimit = if (targetCam.speedLimit > 0) targetCam.speedLimit else 60
+            while (isActive && distanceRemaining >= -130.0) {
+                // 前半段故意超速 +14 km/h 觸發超速提示，接近 220m 後減速至安全車速，並駛離後方超過 100m 解除鎖定
                 val simSpeedKmh = if (distanceRemaining > 230.0) {
                     targetLimit + 14
                 } else {

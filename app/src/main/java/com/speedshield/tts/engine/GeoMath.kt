@@ -49,11 +49,41 @@ object GeoMath {
     }
 
     /**
+     * 將角度正規化至 [0, 360) 範圍
+     */
+    fun normalizeBearing(bearingDeg: Float): Float {
+        return ((bearingDeg % 360f) + 360f) % 360f
+    }
+
+    /**
      * 兩個方位角之間的最小夾角 (0~180 度)
      */
     fun angleDifference(angleA: Float, angleB: Float): Float {
-        val diff = abs(angleA - angleB) % 360f
+        val diff = abs(normalizeBearing(angleA) - normalizeBearing(angleB)) % 360f
         return if (diff > 180f) 360f - diff else diff
+    }
+
+    /**
+     * 計算目標點相對於目前行進路線軌跡（大圓航線）的橫向垂直偏移距離 Cross-Track Distance (單位：公尺)
+     */
+    fun crossTrackDistanceMeters(
+        currentLat: Double,
+        currentLon: Double,
+        trackBearingDeg: Float,
+        targetLat: Double,
+        targetLon: Double
+    ): Double {
+        val dist = distanceMeters(currentLat, currentLon, targetLat, targetLon)
+        if (dist == 0.0) return 0.0
+
+        val angularDist = dist / EARTH_RADIUS_METERS
+        val bearingToTargetRad = Math.toRadians(
+            bearingDegrees(currentLat, currentLon, targetLat, targetLon).toDouble()
+        )
+        val trackBearingRad = Math.toRadians(normalizeBearing(trackBearingDeg).toDouble())
+        val sinCrossTrack = (sin(angularDist) * sin(bearingToTargetRad - trackBearingRad))
+            .coerceIn(-1.0, 1.0)
+        return abs(kotlin.math.asin(sinCrossTrack) * EARTH_RADIUS_METERS)
     }
 
     /**
